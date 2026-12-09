@@ -4,15 +4,29 @@ CSL-325 Artificial Intelligence Lab, Fall 2026
 ## Files
 | File | Purpose |
 |---|---|
-| `digit_recognition.py` | The whole project: load data, preprocess, build/train the ANN, evaluate, examine results |
+| `app.py` | Streamlit web app for interactive digit prediction and model evaluation |
+| `Digit_recogbition.py` | Core pipeline: load data, preprocess, build/train the ANN, evaluate, examine results |
 | `extract_mnist.py` | (Optional) converts the IDX files to PNG images, one folder per digit. Not needed for training |
 | `train-images.idx3-ubyte`, `train-labels.idx1-ubyte` | MNIST training data (copy them into this folder) |
 | `requirements.txt` | Python packages |
+| `.streamlit/config.toml` | Streamlit server configuration |
 
 ## How to run
-1. Put the two MNIST files in this folder, next to `digit_recognition.py`.
-2. `pip install -r requirements.txt`  (TensorFlow supports Python 3.9-3.12)
-3. `python digit_recognition.py`
+
+### Streamlit Web App
+1. `pip install -r requirements.txt` (TensorFlow supports Python 3.9-3.12+)
+2. `streamlit run app.py`
+
+On first launch, if `results/digit_ann.keras` is not present, the app automatically trains the ANN using Keras's built-in MNIST loader (~1 minute) and caches it.
+
+### Deploying to Streamlit Community Cloud
+1. Push this repository to GitHub (ensuring `app.py`, `Digit_recogbition.py`, `requirements.txt`, and `.streamlit/config.toml` are committed).
+2. On [share.streamlit.io](https://share.streamlit.io), select your repository and branch, and set **Main file path** to `app.py`.
+
+### CLI Training & Prediction
+1. Put the two MNIST files in this folder, next to `Digit_recogbition.py`.
+2. `pip install -r requirements.txt`
+3. `python Digit_recogbition.py`
 
 No GPU needed; training takes about a minute on a laptop.
 
