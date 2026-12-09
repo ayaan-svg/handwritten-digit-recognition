@@ -1,0 +1,34 @@
+Handwritten digit recognition - ANN result so far
+====================================================
+data source       : local MNIST training files:10000 images are being held as test set
+test images       : 10000
+architecture      : 784-> 128->64 -> 10
+epochs            : 10 / 10
+batch size        : 128
+final train acc   : 0.9944
+final val acc     : 0.9724
+test accuracy     : 0.9717 (97.17%)
+misclassified     : 283 of 10000
+target(proposed)  : >= 95% -> met
+
+per-digit accuracy: 
+digit 0: 98.277609
+digit 1: 99.377224
+digit 2: 95.971803
+digit 3: 94.716243
+digit 4: 97.638604
+digit 5: 98.230088
+digit 6: 97.870183
+digit 7: 96.360153
+digit 8: 96.512821
+digit 9: 96.670030
+
+most frequently confused pairs (true -> predicted):
+ 3 -> 5: 32 times
+ 4 -> 9: 16 times
+ 3 -> 8: 12 times
+ 9 -> 5: 10 times
+ 7 -> 9: 10 times
+ 6 -> 4: 10 times
+ 2 -> 8: 10 times
+ 7 -> 2: 8 times
